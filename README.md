@@ -116,6 +116,6 @@ python scripts/capture_pages.py   # 用 Chrome/Edge headless 重新生成 figs/*
 ## 6. 提交内容
 
 - 公开仓库地址（已写入实验报告）：<https://github.com/szu-maze-runner/project3-django-blog>
-- 实验报告：`report/` 下 PDF（正文 6 页，≤8 页限制）、`main.tex`、Markdown 版本；
+- 实验报告：`report/` 下 PDF（正文 5 页，≤8 页限制）、`main.tex`、Markdown 版本；
   桌面副本 `2025681086_黄杨辰弘_小项目三_实验报告.pdf`。
 - 仓库保留多笔真实提交记录（骨架 → 模型/视图/模板 → 测试 → 证据 → 文档 → 报告）。

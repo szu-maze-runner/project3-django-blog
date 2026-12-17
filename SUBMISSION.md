@@ -20,7 +20,7 @@ https://github.com/szu-maze-runner/project3-django-blog
 - 桌面：`2025681086_黄杨辰弘_小项目三_实验报告.pdf`
 - 仓库：`report/2025681086_黄杨辰弘_小项目三_实验报告.pdf`、`report/main.tex`、
   同名 `.md`；使用畅课平台 LaTeX 模板（XeLaTeX，字体 SimSun）。
-- 共 8 页 = 封面 1 + 正文 6 + 批阅页 1，正文 6 页，未超过 8 页限制。
+- 共 7 页 = 封面 1 + 正文 5 + 批阅页 1，正文 5 页，未超过 8 页限制。
 - 结构：Objectives / Overview / Implementations / Results / Discussion，
   含任务与方法、本人贡献与环境参数、结果证据（截图 + 测试/核验表）、分析与反思。
 

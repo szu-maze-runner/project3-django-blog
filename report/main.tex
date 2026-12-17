@@ -1,0 +1,372 @@
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+%  小项目三：Django Blog（19-1 Blog + 19-5 Protected Blog）
+%  XeLaTeX 编译；正文 5 页（不含封面与批阅页）
+% ============================================================
+\documentclass[a4paper,12pt]{article}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei]{SimSun}   % 本机 Windows 宋体 + 黑体作粗体
+\setCJKmonofont{SimSun}
+
+\usepackage{geometry}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+\usepackage{longtable}
+\usepackage{graphicx}
+\graphicspath{{../figs/}{./}}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{verbatim}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\def\UrlBreaks{\do\/\do\-\do\.}
+
+\fancyhf{}
+\pagestyle{fancy}
+\fancyfoot[C]{\thepage}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\captionsetup{font=small, labelsep=quad}
+\setlength{\parindent}{2em}
+\emergencystretch=2em
+\setlength{\tabcolsep}{4pt}
+\setlength{\floatsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验 \ 报 \ 告}}\\[1.5cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python 程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{小项目三：Django Blog}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{黄杨辰弘}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{2025681086}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{2026 年 12 月 17 日}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{2026 年 12 月 17 日}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+\setcounter{page}{1}
+
+% ============================ 正文 ============================
+\section{实验目标与方法 (Objectives / Overview)}
+
+目标：用 Django 完成讲义 19-1 与 19-5，把「公开可读的博客」逐步加固为
+「每篇文章有主人、只有注册用户能写、只能改自己的文章」的受保护博客；
+输入是课程给出的两条需求，输出是可运行的项目、可复现的数据、测试结果与本报告。
+
+\begin{table}[H]
+\centering
+\caption{任务分解：需求、输入输出与实现方案}
+\small
+\begin{tabular}{p{2.3cm}p{4.3cm}p{7.4cm}}
+\toprule
+任务 & 输入 $\to$ 输出 & 方案与关键代码 \\
+\midrule
+19-1 建项目 & 空目录 $\to$ \code{Blog} 项目 + \code{blogs} 应用 &
+ \code{django-admin startproject}、\code{startapp}；\code{INSTALLED\_\allowbreak APPS} 注册 \\
+19-1 模型 & 三字段 $\to$ \code{BlogPost} 表 &
+ \code{title} CharField(200)、\code{text} TextField、\code{date\_\allowbreak added} DateTimeField(default=now) \\
+19-1 后台 & superuser $\to$ 两篇短文 &
+ \code{@admin.register}；登录 \code{/\allowbreak admin/\allowbreak } 用后台表单真实发布 \\
+19-1 首页 & 全部文章 $\to$ 按时间排序的公开页面 &
+ \code{order\_\allowbreak by('date\_\allowbreak added','id')} + \code{select\_\allowbreak related('owner')} \\
+19-1 两表单 & 标题/正文 $\to$ 新增或修改记录 &
+ \code{BlogPostForm} 与 \code{BlogPostEditForm} 两张独立 ModelForm \\
+19-5 归属 & 用户 $\to$ 文章外键 &
+ \code{owner=ForeignKey(AUTH\_\allowbreak USER\_\allowbreak MODEL, on\_\allowbreak delete=CASCADE)} \\
+19-5 读写分离 & 匿名 / 注册 / 作者三种身份 $\to$ 不同响应 &
+ \code{@login\_\allowbreak required}、模板隐藏编辑入口、\code{owner\_\allowbreak id} 校验后 \code{Http404} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+方法要点：(1) 以 Django 内置 \code{auth} 与 \code{ModelForm} 为基础，不重写登录与校验逻辑；
+(2) 写权限由装饰器把守，所有权由视图在处理表单之前判断，模板再做一层隐藏；
+(3) 用「单元测试 + 端到端 HTTP 核验 + 真实页面截图」三层证据检查结果，
+所有数字均来自本机实际运行，而非手工填写。
+
+\section{本人贡献与提交地址 (Contribution)}
+
+本人完成需求拆解、项目与应用搭建、模型/表单/视图/模板实现、权限边界设计、
+27 项测试用例与 35 项核验脚本的编写调试、演示数据准备与报告撰写；
+编码过程借助 AI 助手做代码审阅与文档排版润色，最终代码与结果均逐项核验。
+课程只提供模板与框架，未使用第三方业务代码。
+
+\noindent GitHub Public 仓库（助教与老师可直接打开）：
+\url{https://github.com/szu-maze-runner/project3-django-blog}
+\\[2pt]
+仓库含 \code{README.md}（功能与结构）、源码、\code{requirements.txt}、
+\code{data/\allowbreak demo\_\allowbreak posts.json} 与数据获取脚本、\code{figs/\allowbreak } 截图、
+\code{results/\allowbreak } 真实检验记录及本报告，并保留多笔真实 commit。
+
+\newpage
+\section{环境、参数与可复现性 (Reproducibility)}
+
+\begin{table}[H]
+\centering
+\caption{环境、数据与运行参数}
+\small
+\begin{tabular}{p{3.0cm}p{11.0cm}}
+\toprule
+项 & 取值 \\
+\midrule
+运行环境 & Windows 11；Python 3.11.9；Django 5.2.20；Pillow 12.3.0；SQLite \\
+依赖 & \code{Django>=5.2,<5.3}、\code{Pillow>=10,<13}（后者仅用于截图脚本） \\
+关键设置 & \code{LANGUAGE\_\allowbreak CODE='zh-hans'}、\code{TIME\_\allowbreak ZONE='Asia/\allowbreak Shanghai'}、
+ \code{USE\_\allowbreak TZ=True}（时间以 UTC 入库、页面按本地时区显示）、
+ \code{LOGIN\_\allowbreak URL='/\allowbreak accounts/\allowbreak login/\allowbreak '} \\
+数据库 & \code{db.sqlite3} 不入库；由 \code{data/\allowbreak demo\_\allowbreak posts.json}（3 用户 + 4 篇带时间戳文章）
+ 与 \code{scripts/\allowbreak setup\_\allowbreak demo.py} 完全重建 \\
+演示账号 & \code{admin/\allowbreak BlogAdmin2026!}（superuser）、\code{alice/\allowbreak BlogAlice2026!}、
+ \code{bob/\allowbreak BlogBob2026!}；均为课程演示数据 \\
+路由 & \code{/\allowbreak }、\code{/\allowbreak posts/\allowbreak <id>/\allowbreak }、\code{/\allowbreak posts/\allowbreak new/\allowbreak }、\code{/\allowbreak posts/\allowbreak <id>/\allowbreak edit/\allowbreak }、
+ \code{/\allowbreak accounts/\allowbreak login|logout|register/\allowbreak }、\code{/\allowbreak admin/\allowbreak } \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+运行步骤（仓库根目录）：
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python scripts/setup_demo.py      # rebuild db + post via admin site
+python manage.py runserver        # open http://127.0.0.1:8000/
+python manage.py test blogs       # 27 unit tests
+python scripts/verify.py          # 35 end-to-end checks
+python scripts/capture_pages.py   # regenerate screenshots
+\end{verbatim}
+\code{verify.py} 使用 Django 的测试数据库与 \code{django.test.Client}，
+因此反复核验不会污染演示数据；\code{capture\_\allowbreak pages.py} 把真实视图渲染出的 HTML
+内联静态资源后交给无头浏览器截图，不需要为截图开设登录旁路。
+
+\section{实现要点 (Implementations)}
+
+\begin{enumerate}
+\item[\textbf{模型}] \code{BlogPost} 四个字段：\code{title}、\code{text}、
+ \code{date\_\allowbreak added}、\code{owner}；\code{Meta.ordering=['date\_\allowbreak added','id']}
+ 固定「由早到晚」的时间顺序，同秒时用主键稳定破平局；\code{on\_\allowbreak delete=CASCADE}
+ 保证删用户不会留下孤儿文章。
+\item[\textbf{表单}] 新建表单 \code{BlogPostForm} 与编辑表单
+ \code{BlogPostEditForm} 只暴露 \code{title}/\code{text}，并覆写
+ \code{clean\_\allowbreak title}/\code{clean\_\allowbreak text} 拒绝纯空白输入；编辑表单绑定
+ \code{instance}，天然不触碰 \code{owner} 与 \code{date\_\allowbreak added}。
+\item[\textbf{视图}] \code{index}、\code{post\_\allowbreak detail} 无装饰器，公开可读；
+ \code{new\_\allowbreak post}、\code{edit\_\allowbreak post} 加 \code{@login\_\allowbreak required}；
+ 新建时 \code{form.save(commit=False)} 后由 \code{request.user} 赋 \code{owner}，
+ 绝不采信表单提交的作者字段。
+\item[\textbf{归属校验}] \code{edit\_\allowbreak post} 在 GET/POST 分支前比较
+ \code{post.owner\_\allowbreak id} 与 \code{request.user.pk}，不匹配直接 \code{Http404}；
+ 用 404 而非 403 是为了不泄露他人文章是否存在。模板只对作者显示「编辑」链接，
+ 形成视图 + 界面双重约束。
+\item[\textbf{认证与后台}] 注册用 Django \code{UserCreationForm} 并自动登录，
+ 登录与登出用内置的 \code{LoginView}、\code{LogoutView}；\code{BlogPostAdmin}
+ 配置列表、过滤、搜索，且把 \code{date\_\allowbreak added} 设为只读。
+\end{enumerate}
+
+\newpage
+\section{结果 I：公开首页与后台发布 (Results)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{home_public.png}
+\caption{匿名访问首页：6 篇文章按 \code{date\_\allowbreak added} 由早到晚排列，逐篇显示作者与时间；
+导航栏只有「登录 / 注册」，没有写文章入口。}
+\end{figure}
+
+首页证据对应 19-1 的「home page shows all posts in chronological order」与
+19-5 的「all posts are publicly accessible」：前 4 篇来自 fixture
+（2026-12-10 至 12-13），后 2 篇是 \code{setup\_\allowbreak demo.py} 通过管理站点表单发布的
+「管理站点短文一 / 二」；页面时间按 \code{Asia/\allowbreak Shanghai} 显示为 09:15、14:30 等，
+与 UTC 入库值一致。核验脚本还确认首页 HTML 中四篇 fixture 文章的出现位置严格递增
+（字符下标 767、1126、1445、1759），且四个详情页匿名访问均为 200。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{admin_posts.png}
+\caption{超级用户 \code{admin} 登录 \code{/\allowbreak admin/\allowbreak } 后的「博客文章」列表：
+标题、作者、添加时间三列，可按作者过滤；右上角提供「增加 博客文章」。}
+\end{figure}
+
+后台证据对应 19-1 的「用 admin site 写几篇短文」：\code{scripts/\allowbreak setup\_\allowbreak demo.py}
+以 superuser 登录后向 \code{/\allowbreak admin/\allowbreak blogs/\allowbreak blogpost/\allowbreak add/\allowbreak } 发起两次真实 POST，
+均返回 302 且数据库中出现对应记录，日志见 \code{results/\allowbreak setup\_\allowbreak demo\_\allowbreak log.txt}。
+\code{blogs/\allowbreak admin.py} 把 \code{date\_\allowbreak added} 设为只读，避免手工改动时间顺序。
+
+\newpage
+\section{结果 II：两张表单与权限边界 (Results)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{new_post_form.png}\hfill
+\includegraphics[width=0.46\linewidth]{edit_own_post.png}
+\caption{(a) \code{alice} 的 \code{BlogPostForm} 新建页；(b) 同一用户对自有文章打开
+\code{BlogPostEditForm}，标题与正文已预填，页脚注明作者与添加时间不会改变。}
+\end{figure}
+
+19-1 要求「填写表单确认可用」：核验脚本以 \code{alice} 身份真实 POST 新建表单，
+得到 302 并在数据库查出 \code{owner=alice} 的新记录；随后以编辑表单 POST
+修改同一行，标题与正文更新而 \code{owner}、\code{date\_\allowbreak added} 保持不变。
+空白标题的提交会重新渲染表单并给出错误，数据库行数不变。
+
+\begin{table}[H]
+\centering
+\caption{权限矩阵（\code{scripts/\allowbreak verify.py} 真实 HTTP 请求，节选）}
+\small
+\begin{tabular}{llcl}
+\toprule
+身份 & 请求 & 状态 & 数据库效果 / 说明 \\
+\midrule
+匿名 & GET \code{/\allowbreak }、\code{/\allowbreak posts/\allowbreak <id>/\allowbreak } & 200 & 全部文章可读 \\
+匿名 & GET \code{/\allowbreak posts/\allowbreak new/\allowbreak } & 302 & 跳 \code{?next=} 登录页 \\
+匿名 & POST \code{/\allowbreak posts/\allowbreak new/\allowbreak } & 302 & 行数不变，写入被拒 \\
+匿名 & GET/POST \code{/\allowbreak posts/\allowbreak <id>/\allowbreak edit/\allowbreak } & 302 & 内容不变 \\
+\code{alice}（作者） & GET/POST 编辑自己的文章 & 200 / 302 & 表单预填；修改成功 \\
+\code{bob}（非作者） & GET/POST 编辑他人文章 & 404 / 404 & 内容不变，不泄露存在性 \\
+\code{bob}（非作者） & GET 他人详情页 & 200 & 仍可公开阅读 \\
+\code{admin} & POST \code{/\allowbreak admin/\allowbreak blogs/\allowbreak blogpost/\allowbreak add/\allowbreak } & 302 & 新增一篇，作者可指定 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键实现差异：归属判断发生在「处理表单之前」，因此非作者的 POST 连表单绑定都不会执行；
+测试中 \code{bob} 提交 \code{title='hacked'} 后文章标题仍为作者修改后的值。
+完整的 24 条请求记录见 \code{results/\allowbreak http\_\allowbreak matrix.csv}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{terminal_verification.png}
+\caption{终端证据：\code{manage.py test} 跑通 27 项测试，\code{verify.py}
+ 的 35 项核验与 24 个真实 HTTP 请求全部通过。}
+\end{figure}
+
+\newpage
+\section{结果 III：验证指标与分析反思 (Results / Discussion)}
+
+\begin{table}[H]
+\centering
+\caption{验证指标汇总}
+\small
+\begin{tabular}{p{6.4cm}p{2.2cm}p{5.4cm}}
+\toprule
+验证项 & 结果 & 证据文件 \\
+\midrule
+Django 系统检查 \code{manage.py check} & 0 issues & \code{results/\allowbreak check\_\allowbreak report.txt} \\
+单元测试（模型 5 / 表单 4 / 公开视图 5 / 权限 13） & 27/27 OK & \code{results/\allowbreak test\_\allowbreak output.txt} \\
+端到端核验 & 35/35 PASS & \code{results/\allowbreak check\_\allowbreak report.json} \\
+真实 HTTP 请求（含 302 / 404 边界） & 24 条 & \code{results/\allowbreak http\_\allowbreak matrix.csv} \\
+演示数据 & 3 用户 / 6 文章 & \code{results/\allowbreak setup\_\allowbreak demo\_\allowbreak log.txt} \\
+页面截图 & 8 张 & \code{figs/\allowbreak *.png} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{结果分析。} 27 项测试覆盖模型字段与时间顺序、两张表单的有效/无效输入、
+公开读取、\code{@login\_\allowbreak required} 重定向、作者与非作者的编辑差异、注册/登出与
+admin 后台；35 项核验进一步检查字段集合、\code{Meta.ordering}、fixture 一致性、
+首页文章中出现的顺序下标、表单写入后的数据库内容与权限边界。
+两类证据相互独立：测试跑在临时内存库上，核验跑在另一套隔离测试库上，
+而截图取自演示库，因此「代码正确 / 请求正确 / 页面正确」三者都有支撑。
+
+\textbf{失败与修正。} 开发初期把 \code{owner} 的可空性与表单字段一起考虑时，
+曾出现「匿名 POST 被 \code{login\_\allowbreak required} 拦截、但仍需确认零写入」的疑问，
+遂补上「拦截后数据库行数与内容不变」的断言；另外编辑表单若把
+\code{date\_\allowbreak added} 暴露出来会破坏时间顺序，因此将其从两张表单与 admin 可编辑字段中
+同时排除，并增加「编辑不改变 \code{owner}/\code{date\_\allowbreak added}」的回归测试。
+
+\textbf{局限与改进。} (1) 首页使用「由早到晚」的 chronological 升序，
+文章变多后需分页或改成最新在前；(2) SQLite 与 \code{DEBUG=True}
+只适合课程演示，部署需更换数据库、关闭 DEBUG、用环境变量管理 \code{SECRET\_\allowbreak KEY}；
+(3) 目前只有作者本人可编辑，未实现超级用户/版主的管理入口与操作日志，
+也未支持富文本、图片上传与评论； (4) \code{Http404} 虽避免泄露他人文章存在性，
+但对正常用户不够友好，可改为带说明的 403 页面并配合权限申请流程；
+(5) 演示密码与 fixture 公开在仓库中，仅用于复现，真实环境必须移除。
+
+\textbf{结论。} 19-1 的六项要求（项目/应用、模型、superuser 与后台短文、
+按时间排序的公开首页、新建与编辑表单、填写验证）与 19-5 的三项要求
+（文章关联用户、公开可读但仅注册用户可写、编辑前校验归属）均已实现并有
+可复现证据；最终 GitHub 地址为
+\url{https://github.com/szu-maze-runner/project3-django-blog}，
+报告正文 5 页，未超过 8 页限制。
+
+\newpage
+% ============================ 批阅页 ============================
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+\end{document}
