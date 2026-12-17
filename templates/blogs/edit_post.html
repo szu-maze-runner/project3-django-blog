@@ -1,0 +1,20 @@
+{% extends "blogs/base.html" %}
+{% block title %}编辑文章 · Blog{% endblock %}
+{% block content %}
+<section class="page-head"><h1>编辑文章</h1><p class="sub">BlogPostEditForm 绑定已有实例；仅作者本人可进入此页。</p></section>
+<form method="post" class="card form-card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<p class="hint">{{ field.help_text }}</p>{% endif %}
+      {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+  {% endfor %}
+  <p class="hint">作者 {{ post.owner.username }} · 添加于 {{ post.date_added|date:"Y-m-d H:i" }}（不会改变）</p>
+  <div class="actions"><button type="submit" class="btn">保存修改</button>
+    <a class="more" href="{% url 'blogs:post_detail' post.pk %}">取消</a></div>
+</form>
+{% endblock %}

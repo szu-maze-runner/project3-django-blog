@@ -1,0 +1,19 @@
+{% extends "blogs/base.html" %}
+{% block title %}注册 · Blog{% endblock %}
+{% block content %}
+<section class="page-head"><h1>注册新用户</h1><p class="sub">基于 Django 内置 UserCreationForm，注册后自动登录。</p></section>
+<form method="post" class="card form-card narrow">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<p class="hint">{{ field.help_text|safe }}</p>{% endif %}
+      {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+  {% endfor %}
+  <div class="actions"><button type="submit" class="btn">注册并登录</button>
+    <a class="more" href="{% url 'blogs:login' %}">已有账号？登录</a></div>
+</form>
+{% endblock %}

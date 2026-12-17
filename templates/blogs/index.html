@@ -1,0 +1,25 @@
+{% extends "blogs/base.html" %}
+{% block title %}所有文章 · Blog{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>所有文章</h1>
+  <p class="sub">共 {{ posts|length }} 篇 · 按添加时间由早到晚（chronological order）· 任何人可见</p>
+</section>
+{% if posts %}
+  {% for post in posts %}
+  <article class="card">
+    <h2><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></h2>
+    <p class="meta">作者 <b>{{ post.owner.username }}</b> · {{ post.date_added|date:"Y-m-d H:i" }}</p>
+    <p class="excerpt">{{ post.text|truncatechars:180 }}</p>
+    <div class="card-actions">
+      <a class="more" href="{% url 'blogs:post_detail' post.pk %}">阅读全文 →</a>
+      {% if user.is_authenticated and user.pk == post.owner_id %}
+        <a class="more" href="{% url 'blogs:edit_post' post.pk %}">编辑</a>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+{% else %}
+  <div class="card empty">还没有文章。登录后可写第一篇。</div>
+{% endif %}
+{% endblock %}

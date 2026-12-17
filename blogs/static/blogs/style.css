@@ -1,0 +1,56 @@
+/* Minimal, readable stylesheet for the course Blog project. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f5f7fa; color: #22303f;
+  font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  font-size: 16px; line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+.site-header { background: #17324d; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 66px; }
+.brand { color: #fff; text-decoration: none; font-size: 21px; font-weight: 700; letter-spacing: .5px; }
+.brand span { font-size: 14px; font-weight: 400; color: #a9c6e2; }
+.nav { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.nav a { color: #dce9f6; text-decoration: none; }
+.nav a:hover { color: #fff; text-decoration: underline; }
+.nav .user { color: #8fd3b6; font-weight: 700; }
+.inline { display: inline; margin: 0; }
+.link-btn { background: none; border: 0; color: #dce9f6; cursor: pointer; font-size: 14px; padding: 0; }
+.link-btn:hover { text-decoration: underline; }
+main { padding-top: 30px; padding-bottom: 40px; min-height: 560px; }
+.page-head { margin-bottom: 22px; }
+h1 { font-size: 27px; margin: 0 0 4px; color: #17324d; }
+.sub { color: #6c7d8f; font-size: 14px; margin: 0; }
+.card { background: #fff; border: 1px solid #e3e9f0; border-radius: 10px;
+        padding: 22px 26px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(23,50,77,.05); }
+.card h2 { font-size: 20px; margin: 0 0 6px; }
+.card h2 a { color: #1c5d99; text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+.meta { color: #8493a3; font-size: 13px; margin: 0 0 10px; }
+.meta b { color: #3c6e57; }
+.excerpt { margin: 0 0 12px; color: #40505f; }
+.card-actions { display: flex; gap: 18px; padding-top: 8px; border-top: 1px dashed #e3e9f0; }
+.more { color: #1c5d99; text-decoration: none; font-size: 14px; }
+.more:hover { text-decoration: underline; }
+.detail-title { font-size: 26px; }
+.body-text { padding: 10px 0 18px; color: #33465a; white-space: normal; }
+.back { font-size: 13px; color: #1c5d99; text-decoration: none; }
+.btn { display: inline-block; background: #1c5d99; color: #fff; border: 0; border-radius: 6px;
+       padding: 9px 18px; font-size: 15px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: #164a7c; }
+.btn-small { padding: 5px 12px; font-size: 13px; }
+.actions { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.form-card { max-width: 720px; }
+.form-card.narrow { max-width: 480px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; color: #17324d; }
+.field input, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid #ccd7e2;
+       border-radius: 6px; font-size: 15px; font-family: inherit; background: #fbfdff; }
+.field input:focus, .field textarea:focus { outline: 2px solid #a9cbe9; border-color: #1c5d99; }
+.hint { font-size: 12px; color: #8493a3; margin: 4px 0 0; }
+.error { color: #b5382f; font-size: 13px; margin: 4px 0 0; }
+.flash { background: #e8f5ee; border: 1px solid #bfe3cd; color: #2c6a48;
+         padding: 9px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 14px; }
+.empty { color: #6c7d8f; text-align: center; }
+.site-footer { color: #93a1af; font-size: 12px; padding-top: 10px; padding-bottom: 24px;
+               border-top: 1px solid #e3e9f0; }

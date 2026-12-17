@@ -1,0 +1,15 @@
+{% extends "blogs/base.html" %}
+{% block title %}{{ post.title }} · Blog{% endblock %}
+{% block content %}
+<article class="card">
+  <a class="back" href="{% url 'blogs:index' %}">← 返回首页</a>
+  <h1 class="detail-title">{{ post.title }}</h1>
+  <p class="meta">作者 <b>{{ post.owner.username }}</b> · 添加于 {{ post.date_added|date:"Y-m-d H:i" }}</p>
+  <div class="body-text">{{ post.text|linebreaksbr }}</div>
+  {% if user.is_authenticated and user.pk == post.owner_id %}
+    <a class="btn" href="{% url 'blogs:edit_post' post.pk %}">编辑这篇文章</a>
+  {% else %}
+    <p class="hint">只读展示：仅作者本人可以编辑。</p>
+  {% endif %}
+</article>
+{% endblock %}
