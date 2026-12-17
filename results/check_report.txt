@@ -1,0 +1,37 @@
+[PASS] Django system check: System check identified no issues (0 silenced).
+[PASS] BlogPost fields title/text/date_added/owner: ['date_added', 'id', 'owner', 'text', 'title']
+[PASS] Meta.ordering is chronological: ['date_added', 'id']
+[PASS] fixture: 3 users, 1 superuser: users=3
+[PASS] fixture: 4 posts in ascending date_added: 12-10 01:15 > 12-11 06:30 > 12-12 02:05 > 12-13 12:45
+[PASS] every post has an owner
+[PASS] anonymous GET / = 200
+[PASS] home lists all 4 posts
+[PASS] home order is chronological: [767, 1126, 1445, 1759]
+[PASS] home shows authors
+[PASS] anonymous GET all 4 detail pages = 200 with content
+[PASS] missing post = 404
+[PASS] anonymous GET /posts/new/ redirects to login: /accounts/login/?next=/posts/new/
+[PASS] anonymous POST /posts/new/ blocked, no row created
+[PASS] anonymous GET edit redirects
+[PASS] anonymous POST edit blocked and data unchanged
+[PASS] GET login page = 200
+[PASS] GET register page = 200
+[PASS] register creates user and logs in
+[PASS] alice can log in
+[PASS] GET new-post form = 200
+[PASS] POST valid new-post form creates row owned by alice
+[PASS] invalid form is re-rendered with errors, no row created
+[PASS] owner GET edit form = 200, prefilled
+[PASS] owner POST edit updates title/text
+[PASS] edit preserves owner and date_added
+[PASS] bob can log in
+[PASS] non-owner GET edit = 404
+[PASS] non-owner POST edit = 404 and data unchanged
+[PASS] non-owner can still READ the post
+[PASS] admin can log in
+[PASS] admin changelist = 200
+[PASS] admin site add form creates a post
+[PASS] logout disables writing again
+[PASS] URL reversing works for named routes
+
+SUMMARY: 35/35 checks passed; 24 real HTTP requests recorded.

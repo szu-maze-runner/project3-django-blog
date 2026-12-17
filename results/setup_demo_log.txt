@@ -1,0 +1,12 @@
+[1/4] removed old db.sqlite3
+[2/4] migrate: all tables created (auth, admin, sessions, blogs)
+[3/4] loaddata: 3 users, 4 posts; superuser=admin
+      admin site POST /admin/blogs/blogpost/add/ -> 302 OK: 管理站点短文一
+      admin site POST /admin/blogs/blogpost/add/ -> 302 OK: 管理站点短文二
+[4/4] final state: 3 users, 6 posts
+      1. 2026-12-10 01:15  alice   Django 项目起步
+      2. 2026-12-11 06:30  admin   后台写下第一篇短文
+      3. 2026-12-12 02:05  bob     首页按时间排序
+      4. 2026-12-13 12:45  alice   两张表单都能工作
+      5. 2026-12-17 12:25  alice   管理站点短文一
+      6. 2026-12-17 12:25  bob     管理站点短文二

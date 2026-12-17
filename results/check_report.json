@@ -1,0 +1,184 @@
+{
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "Django system check",
+      "passed": true,
+      "detail": "System check identified no issues (0 silenced)."
+    },
+    {
+      "name": "BlogPost fields title/text/date_added/owner",
+      "passed": true,
+      "detail": "['date_added', 'id', 'owner', 'text', 'title']"
+    },
+    {
+      "name": "Meta.ordering is chronological",
+      "passed": true,
+      "detail": "['date_added', 'id']"
+    },
+    {
+      "name": "fixture: 3 users, 1 superuser",
+      "passed": true,
+      "detail": "users=3"
+    },
+    {
+      "name": "fixture: 4 posts in ascending date_added",
+      "passed": true,
+      "detail": "12-10 01:15 > 12-11 06:30 > 12-12 02:05 > 12-13 12:45"
+    },
+    {
+      "name": "every post has an owner",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous GET / = 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "home lists all 4 posts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "home order is chronological",
+      "passed": true,
+      "detail": "[767, 1126, 1445, 1759]"
+    },
+    {
+      "name": "home shows authors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous GET all 4 detail pages = 200 with content",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "missing post = 404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous GET /posts/new/ redirects to login",
+      "passed": true,
+      "detail": "/accounts/login/?next=/posts/new/"
+    },
+    {
+      "name": "anonymous POST /posts/new/ blocked, no row created",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous GET edit redirects",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous POST edit blocked and data unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET login page = 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET register page = 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "register creates user and logs in",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "alice can log in",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET new-post form = 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "POST valid new-post form creates row owned by alice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid form is re-rendered with errors, no row created",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "owner GET edit form = 200, prefilled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "owner POST edit updates title/text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "edit preserves owner and date_added",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bob can log in",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-owner GET edit = 404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-owner POST edit = 404 and data unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-owner can still READ the post",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin can log in",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin changelist = 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin site add form creates a post",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "logout disables writing again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "URL reversing works for named routes",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "http_requests": 24
+}

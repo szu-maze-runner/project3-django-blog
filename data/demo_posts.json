@@ -1,0 +1,96 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$8c8DErbbxVyMihu1IXFELw$J/69sG65IJ/jAyqdGtmzhpQursBUdoL6sYDYKZF8RqU=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-17T12:23:58.281Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$SEHjfrs8pgk3CodX8KbEsN$l3BT1YORUMtnwfFTbCRyGqur9QoCwgpwnYpN/uV8WPs=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "alice",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-17T12:23:58.799Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$NINgOUzeGk06oxd2JXZMzB$cd+nzkx7HxcbGIkWidUv7iwip9VnktPOQJeR8k3t9ZQ=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "bob",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-17T12:23:59.329Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 1,
+  "fields": {
+    "title": "Django 项目起步",
+    "text": "新建了名为 Blog 的 Django 项目，并在其中创建了 blogs 应用。BlogPost 模型包含 title、text 和 date_added 三个字段。",
+    "date_added": "2026-12-10T01:15:00Z",
+    "owner": 2
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 2,
+  "fields": {
+    "title": "后台写下第一篇短文",
+    "text": "创建超级用户后登录 /admin/，用管理站点发布了这篇短文，验证 admin 注册生效。",
+    "date_added": "2026-12-11T06:30:00Z",
+    "owner": 1
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 3,
+  "fields": {
+    "title": "首页按时间排序",
+    "text": "首页按 date_added 升序列出全部文章，最早的排在最前，任何人无需登录即可阅读。",
+    "date_added": "2026-12-12T02:05:00Z",
+    "owner": 3
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 4,
+  "fields": {
+    "title": "两张表单都能工作",
+    "text": "分别用新建表单和编辑表单提交数据并核对数据库，确认表单确实写进了 BlogPost。",
+    "date_added": "2026-12-13T12:45:00Z",
+    "owner": 2
+  }
+}
+]

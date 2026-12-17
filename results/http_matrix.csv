@@ -1,0 +1,25 @@
+﻿method,url,identity,status,location,note
+GET,/,anonymous,200,,public home page
+GET,/posts/1/,anonymous,200,,public detail
+GET,/posts/2/,anonymous,200,,public detail
+GET,/posts/3/,anonymous,200,,public detail
+GET,/posts/4/,anonymous,200,,public detail
+GET,/posts/99999/,anonymous,404,,missing post
+GET,/posts/new/,anonymous,302,/accounts/login/?next=/posts/new/,anonymous new-post form
+POST,/posts/new/,anonymous,302,/accounts/login/?next=/posts/new/,anonymous attempt to create
+GET,/posts/1/edit/,anonymous,302,/accounts/login/?next=/posts/1/edit/,anonymous edit form
+POST,/posts/1/edit/,anonymous,302,/accounts/login/?next=/posts/1/edit/,anonymous attempt to edit
+GET,/accounts/login/,anonymous,200,,login page
+GET,/accounts/register/,anonymous,200,,register page
+POST,/accounts/register/,new: charlie,302,/,register then auto login
+GET,/posts/new/,alice,200,,BlogPostForm
+POST,/posts/new/,alice,302,/posts/5/,valid form submission
+POST,/posts/new/,alice,200,,whitespace-only title
+GET,/posts/5/edit/,alice,200,,BlogPostEditForm bound to instance
+POST,/posts/5/edit/,alice,302,/posts/5/,valid edit submission
+GET,/posts/5/edit/,bob,404,,edit someone else's post (GET)
+POST,/posts/5/edit/,bob,404,,edit someone else's post (POST)
+GET,/posts/5/,bob,200,,read is still public
+GET,/admin/blogs/blogpost/,admin,200,,admin changelist
+POST,/admin/blogs/blogpost/add/,admin,302,/admin/blogs/blogpost/,admin add form
+GET,/posts/new/,anonymous,302,/accounts/login/?next=/posts/new/,after logout
